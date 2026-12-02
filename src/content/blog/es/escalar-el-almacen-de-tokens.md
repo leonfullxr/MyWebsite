@@ -1,6 +1,6 @@
 ---
 title: "Mantener las credenciales fuera de los agentes de IA, parte 3: escalar el almacén sin ampliar la filtración"
-date: "2027-03-03"
+date: "2026-10-20"
 description: "Las concesiones de KMS pueden quitar el descifrado permanente al controlador, pero no siguen el ritmo de cada llamada a una herramienta y no protegen las credenciales que ya están en uso."
 tags: ["Seguridad", "Inteligencia artificial", "Identidad"]
 image: "/images/blog/covers/token-vault-scale.png"

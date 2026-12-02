@@ -1,6 +1,6 @@
 ---
 title: "Mantener las credenciales fuera de los agentes de IA, parte 2: proteger el almacén de tokens"
-date: "2027-02-17"
+date: "2026-08-03"
 description: "Cuando una pasarela de salida guarda todos los tokens, la pregunta es cuánto de ese almacén puede leer un controlador comprometido y qué hace falta para impedir un descifrado silencioso."
 tags: ["Seguridad", "Inteligencia artificial", "Identidad"]
 image: "/images/blog/covers/token-vault.png"

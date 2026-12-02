@@ -1,6 +1,6 @@
 ---
 title: "Keeping credentials out of AI agents, part 3: scaling the vault without widening the leak"
-date: "2027-03-03"
+date: "2026-10-20"
 description: "KMS grants can take standing decrypt away from the controller, but they do not keep up with every tool call, and they do not protect the credentials that are already in use."
 tags: ["Security", "Artificial Intelligence", "Identity"]
 image: "/images/blog/covers/token-vault-scale.png"

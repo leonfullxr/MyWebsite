@@ -1,6 +1,6 @@
 ---
 title: "Keeping credentials out of AI agents, part 2: protecting the token vault"
-date: "2027-02-17"
+date: "2026-08-03"
 description: "Once an egress gateway holds every upstream token, the question is how much of that vault a compromised controller can read, and what it takes to stop a silent unwrap."
 tags: ["Security", "Artificial Intelligence", "Identity"]
 image: "/images/blog/covers/token-vault.png"

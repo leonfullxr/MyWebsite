@@ -1,6 +1,6 @@
 ---
 title: "What user context changes in LLM alert triage"
-date: "2027-02-03"
+date: "2026-10-21"
 description: "Applying a paired with-and-without-context triage experiment to a Wazuh stack, and a policy for when that context should not be allowed to close an alert."
 tags: ["Security", "Wazuh", "Artificial Intelligence", "Detection Engineering"]
 image: "/images/blog/covers/llm-context.png"
