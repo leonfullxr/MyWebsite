@@ -1,0 +1,17 @@
+%% Detection as code: a change reaches only the subscribers.
+%% Composed as a near-square Mermaid-style grid (this file is the
+%% semantic source; the published figure is the pre-rendered SVG).
+flowchart LR
+  author["Author / engineer or an agent"]
+  precommit["Pre-commit"]
+  pr["Pull request"]
+  validation["Validation / lint, lab, staging"]
+  approver["Approver"]
+  main["main"]
+  subscribers["Subscribers / Sentinel ARM, Splunk conf, Wazuh rules"]
+  author -->|"1. commit"| precommit
+  precommit -->|"2. publish branch"| pr
+  pr -->|"3. validate"| validation
+  validation -->|"4. review"| approver
+  approver -->|"5. merge"| main
+  main -->|"6. deploy pack"| subscribers

@@ -1,0 +1,26 @@
+%% Detection as code: content packs, not a branch per customer.
+%% Composed as a near-square Mermaid-style grid (this file is the
+%% semantic source; the published figure is the pre-rendered SVG).
+flowchart LR
+  subgraph repo["Repository"]
+    main["Production / one main branch"]
+  end
+  subgraph packs["Content packs"]
+    baseline["Baseline"]
+    azure["Azure"]
+    endpoint["Endpoint / Wazuh rules"]
+  end
+  subgraph delivery["Delivery rule"]
+    rule["Same pack / same rule text"]
+  end
+  subgraph a["Subscriber A"]
+    ca["Customer A / Sentinel"]
+  end
+  subgraph b["Subscriber B"]
+    splunk["Splunk conf files"]
+    wazuh["Wazuh rules and decoders"]
+  end
+  main -->|defines| packs
+  ca -->|subscribes| packs
+  baseline -->|same pack, same rule| splunk
+  endpoint --> wazuh
