@@ -1,0 +1,10 @@
+%% Every auto-close traces to a person. Composed near-square; this file is the semantic source.
+flowchart LR
+  new["Unfamiliar rule"] --> close["Analyst closes"] --> hist["Closed cases"]
+  hist -->|matching cases| t3["95-99%: same rule, entity"]
+  t1["Under 90%"] --- t2["90-94%: all steps done"] --- t3
+  r2["Null results fail"] -->|constrains| t2
+  t3 -->|90%+ and benign| auto["Auto-close"]
+  auto -->|excluded| ex["Auto-closed: never history"]
+  ex -.->|never counted| hist
+  auto -->|shows its work| trail["Query trail"] --> steps["Playbook steps"]

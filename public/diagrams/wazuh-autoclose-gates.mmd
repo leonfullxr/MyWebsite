@@ -1,0 +1,20 @@
+%% Five gates before a Wazuh case closes. Composed near-square; this file is the semantic source.
+flowchart LR
+  subgraph wz["Wazuh"]
+    agents["Agents"] --> mgr["Manager: decoders and rules"] --> idx["Indexer: wazuh-alerts-*"]
+  end
+  subgraph tr["Triage layer"]
+    pre["Pre-filter: level band, dedupe"] --> inv["Triage agent: read-only queries"]
+    hist["Case history: analyst closes"] -->|evidence| inv
+  end
+  subgraph gt["Plain script, no LLM"]
+    g1["Level band, benign verdict"]
+    g2["AI confidence 90%+"]
+    g3["Rule history: COMMON, 90%+ benign"]
+  end
+  idx -->|alerts| pre
+  inv -->|verdict, score| g2
+  hist -->|benign rate| g3
+  g3 -->|all five true| tag["Tag and close case"] --> slk["Chat summary: Auto-Closed"]
+  g3 -->|any gate missed| q["Analyst queue"] --> click["One-click close"]
+  keep["Alert stays indexed; no level 0 rule"]
