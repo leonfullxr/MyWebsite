@@ -16,7 +16,20 @@ Their stack is Elastic Security, Kibana cases, and Elastic's agent tooling. Mine
 
 ## What Elastic decided
 
-The headline numbers are Elastic's own, taken from the previous month in their SOC. Agentic triage closed 12% of cases with no analyst interaction. Analysts cleared another 16% with one click on a button that confirms the AI was right. Across the cases that reached the analyst queue, they report that 71% were closed or directly supported by AI and automation, which includes AI-assisted investigation and other automation such as merges and user confirmation.
+The numbers in this section are Elastic's, from their own SOC, not mine.
+
+Elastic reports that their AI alert triage agents now close 12% of SOC cases with no analyst, and that analysts clear another 16% with a single click on a button that confirms the AI was right. The heading they put on that result is that less than 30% of their cases are now manually triaged.
+
+They also report a more detailed split for the previous month. Of the cases that reached the analyst queue after merging and filtering, 71% were closed or directly supported by AI and automation:
+
+| Share of the analyst queue | What Elastic reports |
+| --- | --- |
+| 28% | Resolved by AI triage with little or no manual work: 12% auto-closed with no analyst, and 16% closed with one click |
+| 19% | Closed with AI assistance, with analysts querying cases and alerts in plain language through their internal IR MCP server |
+| 24% | Handled by other automation: 11% closed after the user confirmed the activity was theirs, and 13% merged by analysts |
+| 71% | Closed or directly supported by AI and automation, the three rows above |
+
+The same article points back to Part 1 of their series, where they say they took AI alert triage from 60% to 92% accuracy. That figure is theirs, from the earlier post, not a result I measured and not the 30-day confidence study below.
 
 The rule behind the 12% is deliberately narrow. A case auto-closes only if all five of these are true:
 
@@ -63,7 +76,18 @@ A language model will give you a number if you ask for one. That number is not a
 
 What Elastic did well is attach meaning to the scale inside the prompt. Their benign tiers are tied to evidence the agent must show: below 90% means unfinished steps or a need for user confirmation, 90 to 94% requires all investigation steps to have completed with non-empty results plus near-match past cases, and the top tiers require a prior analyst-closed case for the same rule with the same entity and behavior. Closures noted as unconfirmed, merged, batch-closed, or auto-closed do not qualify. A "90%" is therefore closer to "this checklist passed" than to a feeling.
 
-Then they measured it. Over 30 days they compared the agent's verdict with what an analyst independently decided, grouped by confidence level, using four case fields: the analyst's close reason, a flag the analyst sets when the AI was wrong, the AI verdict, and the AI confidence. Their conclusion is that above 90% the agents are almost always correct, and that the exact threshold depends on a team's tolerance for error. I have not seen their chart's per-bucket values in the article text, so I will not quote any.
+Then they measured it. Over 30 days they compared the agent's verdict with what an analyst independently decided, using four case fields: the analyst's close reason, a flag the analyst sets when the AI was wrong, the AI verdict, and the AI confidence. A case counts as correct when the verdict matches the analyst's outcome and the AI Incorrect flag is not set. Their write-up says that above 90% confidence the agents are almost always correct, that accuracy is not 100%, and that the exact threshold depends on a team's tolerance for error.
+
+The published chart is a table titled "Correctness by AI Confidence". Its alt text states that AI alert triage was 98.1% accurate at 90%+ confidence. The screenshot shows two rows from that 30-day set. I am quoting those rows as published. The query in the article also groups confidence 100, 70, and all, but those rows are not in the image, so I will not invent them.
+
+| Confidence | Benign (correct / wrong) | Benign accuracy | Suspicious (correct / wrong) | Overall accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| 90 | 102 / 2 | 98.1% | 1 / 0 | 98.1% |
+| 80 | 358 / 30 | 92.3% | 4 / 0 | 92.3% |
+
+The 90 row is the one the alt text describes as 90%+ confidence: 102 benign cases agreed with the analyst, 2 did not, and the single suspicious case at that grouping was correct, for 98.1% overall. The 80 row is larger, 358 benign correct and 30 wrong, plus four suspicious cases all correct, for 92.3% overall. In the FAQ, Elastic also says they have seen very similar correctness rates among malicious cases (90%+). The suspicious counts in the table are small, which is why I am including them rather than leading with 100%.
+
+Elastic does not publish a hours-saved or minutes-per-case figure in this article. What they do say is that every well-understood, repetitive alert the AI closes gives an analyst more time for the cases that need human judgment.
 
 For Wazuh I would require the same loop before a single close is allowed: record the AI verdict and confidence on every case in shadow mode, let analysts close as they would anyway, and compare. The threshold is a result of that comparison, not an input. If the first month shows that 90% is not accurate enough for your rules, the answer is a higher gate, a narrower band, or no auto-close.
 

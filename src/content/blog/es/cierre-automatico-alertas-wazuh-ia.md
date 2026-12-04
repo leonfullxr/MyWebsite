@@ -16,7 +16,20 @@ Su pila es Elastic Security, los casos de Kibana y las herramientas de agentes d
 
 ## Lo que decidió Elastic
 
-Las cifras principales son de Elastic, del mes anterior en su SOC. El triaje agéntico cerró el 12% de los casos sin intervención de un analista. Los analistas despejaron otro 16% con un clic en un botón que confirma que la IA acertó. De los casos que llegaron a la cola de analistas, informan de que el 71% se cerró o recibió apoyo directo de la IA y de la automatización, lo que incluye la investigación asistida por IA y otras automatizaciones como fusiones y confirmación del usuario.
+Las cifras de esta sección son de Elastic, de su propio SOC, no mías.
+
+Elastic informa de que sus agentes de triaje con IA cierran ya el 12% de los casos del SOC sin un analista, y de que los analistas despejan otro 16% con un solo clic en un botón que confirma que la IA acertó. El titular que ponen a ese resultado es que menos del 30% de sus casos se trian ahora a mano.
+
+También publican un desglose más detallado del mes anterior. De los casos que llegaron a la cola de analistas, después de fusionar y filtrar, el 71% se cerró o recibió apoyo directo de la IA y de la automatización:
+
+| Parte de la cola de analistas | Lo que informa Elastic |
+| --- | --- |
+| 28% | Resueltos por el triaje con IA con poco o ningún trabajo manual: el 12% se cerró solo, sin analista, y el 16% se cerró con un clic |
+| 19% | Cerrados con asistencia de la IA, con analistas consultando casos y alertas en lenguaje natural a través de su servidor MCP interno de respuesta a incidentes |
+| 24% | Gestionados por otra automatización: el 11% se cerró después de que el usuario confirmara que la actividad era suya, y el 13% los fusionaron los analistas |
+| 71% | Cerrados o apoyados de forma directa por la IA y la automatización, las tres filas anteriores |
+
+El mismo artículo remite a la primera parte de su serie, donde dicen que pasaron el triaje de alertas con IA del 60% al 92% de acierto. Esa cifra es suya, del post anterior, no un resultado que yo haya medido ni el estudio de 30 días que aparece más abajo.
 
 La regla detrás de ese 12% es deliberadamente estrecha. Un caso se cierra solo si se cumplen las cinco condiciones:
 
@@ -63,7 +76,18 @@ Un modelo de lenguaje te da un número si se lo pides. Ese número no es una pro
 
 Lo que Elastic hizo bien es dar significado a la escala dentro del prompt. Sus niveles benignos están atados a evidencia que el agente debe mostrar: por debajo del 90% hay pasos sin terminar o hace falta confirmación del usuario; del 90 al 94% exige haber completado todos los pasos de investigación con resultados no vacíos y casos pasados casi idénticos; y los niveles altos exigen un caso previo cerrado por un analista para la misma regla, con la misma entidad y el mismo comportamiento. Los cierres anotados como no confirmados, fusionados, por lotes o automáticos no cuentan. Un «90%» se parece más a «esta lista de comprobación se superó» que a una sensación.
 
-Después lo midieron. Durante 30 días compararon el veredicto del agente con lo que un analista decidió de forma independiente, agrupado por nivel de confianza, usando cuatro campos del caso: el motivo de cierre del analista, una marca que pone el analista cuando la IA se equivocó, el veredicto de la IA y su confianza. Su conclusión es que por encima del 90% los agentes casi siempre aciertan, y que el umbral exacto depende de la tolerancia al error de cada equipo. No he visto en el texto del artículo los valores por tramo de su gráfico, así que no citaré ninguno.
+Después lo midieron. Durante 30 días compararon el veredicto del agente con lo que un analista decidió de forma independiente, usando cuatro campos del caso: el motivo de cierre del analista, una marca que pone el analista cuando la IA se equivocó, el veredicto de la IA y su confianza. Un caso cuenta como acierto cuando el veredicto coincide con el resultado del analista y la marca de IA incorrecta no está puesta. En el texto dicen que por encima del 90% de confianza los agentes casi siempre aciertan, que la precisión no es del 100%, y que el umbral exacto depende de la tolerancia al error de cada equipo.
+
+El gráfico publicado es una tabla titulada «Correctness by AI Confidence». Su texto alternativo afirma que el triaje de alertas con IA fue preciso en el 98,1% de los casos con una confianza del 90% o más. La captura muestra dos filas de ese conjunto de 30 días. Cito esas filas tal como aparecen. La consulta del artículo también agrupa las confianzas 100, 70 y el total, pero esas filas no están en la imagen, así que no las inventaré.
+
+| Confianza | Benignos (aciertos / errores) | Precisión en benignos | Sospechosos (aciertos / errores) | Precisión total |
+| --- | ---: | ---: | ---: | ---: |
+| 90 | 102 / 2 | 98,1% | 1 / 0 | 98,1% |
+| 80 | 358 / 30 | 92,3% | 4 / 0 | 92,3% |
+
+La fila 90 es la que el texto alternativo describe como confianza del 90% o más: 102 casos benignos coincidieron con el analista, 2 no, y el único caso sospechoso de ese agrupamiento fue correcto, el 98,1% en total. La fila 80 es más amplia: 358 benignos correctos y 30 incorrectos, más cuatro casos sospechosos todos correctos, el 92,3% en total. En las preguntas frecuentes, Elastic también dice que ha visto tasas de acierto muy similares entre los casos maliciosos (90% o más). Las cifras de sospechosos en la tabla son pequeñas, y por eso las incluyo en lugar de destacar un 100%.
+
+En este artículo Elastic no publica una cifra de horas o minutos ahorrados por caso. Lo que sí dice es que cada alerta repetitiva y bien comprendida que cierra la IA deja al analista más tiempo para los casos que necesitan juicio humano.
 
 Para Wazuh exigiría el mismo bucle antes de permitir un solo cierre: registrar el veredicto y la confianza de la IA en cada caso en modo sombra, dejar que los analistas cierren como harían de todos modos, y comparar. El umbral es un resultado de esa comparación, no una entrada. Si el primer mes muestra que el 90% no es suficientemente preciso para tus reglas, la respuesta es una puerta más alta, una banda más estrecha, o no cerrar automáticamente.
 
